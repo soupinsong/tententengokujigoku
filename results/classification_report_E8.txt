@@ -1,0 +1,14 @@
+E8 (cnn) - test set classification report
+test windows: 471 (youtube 211, self_s2 260)
+accuracy all=0.7792 youtube=0.7062 self=0.8385 macro_f1=0.7572
+
+              precision    recall  f1-score   support
+
+       ANGEL      0.904     0.627     0.740       166
+       DEVIL      0.539     0.827     0.653        75
+     BETWEEN      0.648     0.728     0.686        81
+        IDLE      0.947     0.953     0.950       149
+
+    accuracy                          0.779       471
+   macro avg      0.760     0.784     0.757       471
+weighted avg      0.816     0.779     0.783       471

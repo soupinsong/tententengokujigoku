@@ -1,0 +1,14 @@
+E2 (lstm) - test set classification report
+test windows: 471 (youtube 211, self_s2 260)
+accuracy all=0.6369 youtube=0.6256 self=0.6462 macro_f1=0.6150
+
+              precision    recall  f1-score   support
+
+       ANGEL      0.743     0.783     0.762       166
+       DEVIL      0.780     0.427     0.552        75
+     BETWEEN      0.351     0.741     0.476        81
+        IDLE      0.929     0.523     0.670       149
+
+    accuracy                          0.637       471
+   macro avg      0.701     0.619     0.615       471
+weighted avg      0.740     0.637     0.650       471

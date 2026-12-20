@@ -1,0 +1,124 @@
+video_id,source,person,start_sec,end_sec,label
+# One row per labelled segment. Lines starting with # are ignored.
+# source: youtube | self_s1 (my training session) | self_s2 (my test session)
+# label : ANGEL | DEVIL | BETWEEN | IDLE
+# Examples (delete the leading "# " and replace with real values):
+# yt_p01,youtube,p01,3.2,5.0,ANGEL
+# yt_p01,youtube,p01,7.8,9.1,DEVIL
+# me_s1_front_angel_01,self_s1,me,0.0,5.0,ANGEL
+# me_s1_left45_idle_01,self_s1,me,0.0,5.0,IDLE
+# me_s2_01,self_s2,me,0.0,12.5,IDLE
+# me_s2_01,self_s2,me,13.0,15.0,ANGEL
+# yt_p01: labelled by hand on 0.5 s frames; boundaries = midpoints between samples
+yt_p01,youtube,p01,0.0,1.25,BETWEEN
+yt_p01,youtube,p01,1.25,2.75,ANGEL
+yt_p01,youtube,p01,2.75,3.25,DEVIL
+yt_p01,youtube,p01,3.25,4.25,ANGEL
+yt_p01,youtube,p01,4.25,5.25,DEVIL
+yt_p01,youtube,p01,5.25,6.25,ANGEL
+yt_p01,youtube,p01,6.25,6.75,DEVIL
+yt_p01,youtube,p01,6.75,8.25,BETWEEN
+yt_p01,youtube,p01,8.25,9.25,ANGEL
+yt_p01,youtube,p01,9.25,10.25,DEVIL
+yt_p01,youtube,p01,10.25,11.25,ANGEL
+yt_p01,youtube,p01,11.25,11.75,DEVIL
+yt_p01,youtube,p01,11.75,12.75,ANGEL
+yt_p01,youtube,p01,12.75,13.75,DEVIL
+yt_p02,youtube,p02,0.0,1.14,BETWEEN
+yt_p02,youtube,p02,1.14,2.64,ANGEL
+yt_p02,youtube,p02,2.64,3.14,DEVIL
+yt_p02,youtube,p02,3.14,4.14,ANGEL
+yt_p02,youtube,p02,4.14,5.14,DEVIL
+yt_p02,youtube,p02,5.14,6.14,ANGEL
+yt_p02,youtube,p02,6.14,6.64,DEVIL
+yt_p02,youtube,p02,6.64,8.14,BETWEEN
+yt_p02,youtube,p02,8.14,9.14,ANGEL
+yt_p02,youtube,p02,9.14,10.14,DEVIL
+yt_p02,youtube,p02,10.14,11.14,ANGEL
+yt_p02,youtube,p02,11.14,11.64,DEVIL
+yt_p02,youtube,p02,11.64,12.64,ANGEL
+yt_p02,youtube,p02,12.64,13.64,DEVIL
+yt_p03,youtube,p01,0.0,1.18,BETWEEN
+yt_p03,youtube,p01,1.18,2.68,ANGEL
+yt_p03,youtube,p01,2.68,3.18,DEVIL
+yt_p03,youtube,p01,3.18,4.18,ANGEL
+yt_p03,youtube,p01,4.18,5.18,DEVIL
+yt_p03,youtube,p01,5.18,6.18,ANGEL
+yt_p03,youtube,p01,6.18,6.68,DEVIL
+yt_p03,youtube,p01,6.68,8.18,BETWEEN
+yt_p03,youtube,p01,8.18,9.18,ANGEL
+yt_p03,youtube,p01,9.18,10.18,DEVIL
+yt_p03,youtube,p01,10.18,11.18,ANGEL
+yt_p03,youtube,p01,11.18,11.68,DEVIL
+yt_p03,youtube,p01,11.68,12.68,ANGEL
+yt_p03,youtube,p01,12.68,13.68,DEVIL
+yt_p04,youtube,p04,1.82,3.07,BETWEEN
+yt_p04,youtube,p04,3.07,4.57,ANGEL
+yt_p04,youtube,p04,4.57,5.07,DEVIL
+yt_p04,youtube,p04,5.07,6.07,ANGEL
+yt_p04,youtube,p04,6.07,7.07,DEVIL
+yt_p04,youtube,p04,7.07,8.07,ANGEL
+yt_p04,youtube,p04,8.07,8.57,DEVIL
+yt_p04,youtube,p04,8.57,10.07,BETWEEN
+yt_p04,youtube,p04,10.07,11.07,ANGEL
+yt_p04,youtube,p04,11.07,12.07,DEVIL
+yt_p04,youtube,p04,12.07,13.07,ANGEL
+yt_p04,youtube,p04,13.07,13.57,DEVIL
+yt_p04,youtube,p04,13.57,14.57,ANGEL
+yt_p04,youtube,p04,14.57,15.57,DEVIL
+yt_p05,youtube,p05,0.38,1.63,BETWEEN
+yt_p05,youtube,p05,1.63,3.13,ANGEL
+yt_p05,youtube,p05,3.13,3.63,DEVIL
+yt_p05,youtube,p05,3.63,4.63,ANGEL
+yt_p05,youtube,p05,4.63,5.63,DEVIL
+yt_p05,youtube,p05,5.63,6.63,ANGEL
+yt_p05,youtube,p05,6.63,7.13,DEVIL
+yt_p05,youtube,p05,7.13,8.63,BETWEEN
+yt_p05,youtube,p05,8.63,9.63,ANGEL
+yt_p05,youtube,p05,9.63,10.63,DEVIL
+yt_p05,youtube,p05,10.63,11.63,ANGEL
+yt_p05,youtube,p05,11.63,12.13,DEVIL
+yt_p05,youtube,p05,12.13,13.13,ANGEL
+yt_p05,youtube,p05,13.13,14.13,DEVIL
+# my session 1 (webcam at desk, seated). Rest poses and transitions are excluded.
+# DEVIL: horn hold = both wrists reliable and on average > 0.3 shoulder widths above the shoulders.
+#        14-23 s (hands low at desk level) not used: not the horn pose.
+me_s1_front_devil_01,self_s1,me,1.33,2.85,DEVIL
+me_s1_front_devil_01,self_s1,me,4.2,5.89,DEVIL
+me_s1_front_devil_01,self_s1,me,7.17,8.69,DEVIL
+me_s1_front_devil_01,self_s1,me,9.77,11.35,DEVIL
+# ANGEL: wings (a wrist out to the side, |x| >= 0.85 shoulder widths) or both arms raised.
+me_s1_front_angel_01,self_s1,me,1.23,2.92,ANGEL
+me_s1_front_angel_01,self_s1,me,3.97,5.89,ANGEL
+me_s1_front_angel_01,self_s1,me,7.54,11.19,ANGEL
+me_s1_front_angel_01,self_s1,me,12.3,17.03,ANGEL
+me_s1_front_angel_01,self_s1,me,19.42,20.91,ANGEL
+me_s1_front_angel_01,self_s1,me,21.79,23.31,ANGEL
+me_s1_front_angel_01,self_s1,me,24.15,26.71,ANGEL
+me_s1_front_angel_01,self_s1,me,27.42,28.64,ANGEL
+me_s1_front_angel_01,self_s1,me,30.16,31.91,ANGEL
+# BETWEEN: arms crossed at the chest (same move as yt_p01 0-1.25 s), then one hand up / half-face cover. 16-20 s rest excluded.
+me_s1_front_between_01,self_s1,me,1.8,15.6,BETWEEN
+me_s1_front_between_01,self_s1,me,21.0,43.8,BETWEEN
+# IDLE: sitting, touching hair, holding the ear / headphones (hard negative). Whole clip.
+me_s1_front_idle_01,self_s1,me,0.0,25.95,IDLE
+# me_s2_01 (session 2, TEST ONLY): 22:17, evening room light, different shirt (white/navy stripes) and hair tied; same desk webcam.
+# Dance part: labels synced from yt_p01 (audio offset -8.52 s, refined with the wrist trajectories to -9.95 s, r = 0.72, not mirrored), checked on data/label_sheets/sbs_me_s2_01.jpg.
+# IDLE: sitting / holding the ear before the dance, hands down before and after the dance. 7.75-8.3 s (hand moving) and 9.6-9.95 / 23.7-24.2 s (start/stop) are not labelled.
+me_s2_01,self_s2,me,0.0,7.75,IDLE
+me_s2_01,self_s2,me,8.3,9.6,IDLE
+me_s2_01,self_s2,me,9.95,11.2,BETWEEN
+me_s2_01,self_s2,me,11.2,12.7,ANGEL
+me_s2_01,self_s2,me,12.7,13.2,DEVIL
+me_s2_01,self_s2,me,13.2,14.2,ANGEL
+me_s2_01,self_s2,me,14.2,15.2,DEVIL
+me_s2_01,self_s2,me,15.2,16.2,ANGEL
+me_s2_01,self_s2,me,16.2,16.7,DEVIL
+me_s2_01,self_s2,me,16.7,18.2,BETWEEN
+me_s2_01,self_s2,me,18.2,19.2,ANGEL
+me_s2_01,self_s2,me,19.2,20.2,DEVIL
+me_s2_01,self_s2,me,20.2,21.2,ANGEL
+me_s2_01,self_s2,me,21.2,21.7,DEVIL
+me_s2_01,self_s2,me,21.7,22.7,ANGEL
+me_s2_01,self_s2,me,22.7,23.7,DEVIL
+me_s2_01,self_s2,me,24.2,26.85,IDLE

@@ -1,0 +1,14 @@
+E3a (mlp) - test set classification report
+test windows: 583 (youtube 278, self_s2 305)
+accuracy all=0.6655 youtube=0.6403 self=0.6885 macro_f1=0.6630
+
+              precision    recall  f1-score   support
+
+       ANGEL      0.813     0.603     0.692       209
+       DEVIL      0.589     0.633     0.610       120
+     BETWEEN      0.397     0.760     0.521        96
+        IDLE      0.983     0.715     0.828       158
+
+    accuracy                          0.666       583
+   macro avg      0.695     0.678     0.663       583
+weighted avg      0.744     0.666     0.684       583

@@ -1,0 +1,11 @@
+{
+  "video_id": "me_s1_front_idle_01",
+  "width": 1920,
+  "height": 1080,
+  "fps": 29.632290216854486,
+  "n_frames": 770,
+  "n_missing": 0,
+  "backend": "tasks",
+  "pose_model": "full",
+  "extract_fps": 27.56
+}

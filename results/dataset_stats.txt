@@ -1,0 +1,29 @@
+DATASET STATISTICS
+settings: points=upper23 (23), normalize=True, T=15, stride=2, use_z=True, mask_unreliable=True
+
+videos used: 10   skipped (no keypoints): 0 
+people: 5 -> ['me', 'p01', 'p02', 'p04', 'p05']
+videos per split x source:
+source  self_s1  self_s2  youtube
+split                            
+test          0        1        2
+train         4        0        2
+val           0        0        1
+
+people per split: train=['me', 'p01', 'p02'], val=['p01'], test=['me', 'p04', 'p05']
+segments: 103
+segments per label: ANGEL=45, DEVIL=40, BETWEEN=14, IDLE=4
+
+windows per class and split:
+split  ANGEL  DEVIL  BETWEEN  IDLE  total
+train    352    113      587   378   1430
+  val     55     24       26     0    105
+ test    166     75       81   149    471
+test windows per source: self_s2=260, youtube=211
+windows dropped (> 50% missing frames): 0
+
+missing frames (no person detected) and low-visibility points (< 0.5):
+  self_s1  frames=  3806  missing=    0 (0.00%)  low-vis points=10678 (12.20% of selected points)
+  self_s2  frames=   796  missing=    0 (0.00%)  low-vis points=2393 (13.07% of selected points)
+  youtube  frames=  2057  missing=    0 (0.00%)  low-vis points=45 (0.10% of selected points)
+  all      frames=  6659  missing=    0 (0.00%)

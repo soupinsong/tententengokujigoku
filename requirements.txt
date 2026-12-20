@@ -1,0 +1,14 @@
+# Tested with the course conda env "ai_ml": Python 3.9, CPU only
+torch==2.8.0
+numpy==1.26.4
+pandas==2.3.3
+matplotlib==3.9.4
+scikit-learn==1.6.1
+opencv-contrib-python==4.4.0.46
+mediapipe==1.0.1
+tqdm
+scipy           # audio sync (p0_2)
+yt-dlp          # downloading (p0_1); ffmpeg must be installed
+# optional
+# pytubefix   # only for p1 --url (downloading)
+# viser       # only for the professor's utils/viser_test.py 3D viewer

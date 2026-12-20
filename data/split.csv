@@ -1,0 +1,23 @@
+video_id,split
+# One row per ORIGINAL video: train | val | test.
+# If no row says "val", ~20% of the train videos are moved to val automatically
+# (video level, seed 42; the split actually used is saved in data/dataset/<tag>/split_used.csv).
+# Rules (checked by asserts in p2): a person other than "me" is never in both
+# train/val and test; self_s1 -> train/val only; self_s2 -> test only.
+# yt_p01,train
+# yt_p02,train
+# yt_p03,train
+# yt_p04,test
+# yt_p05,test
+# me_s1_front_angel_01,train
+# me_s2_01,test
+yt_p01,train
+yt_p02,train
+yt_p03,train
+yt_p04,test
+yt_p05,test
+me_s1_front_devil_01,train
+me_s1_front_angel_01,train
+me_s1_front_between_01,train
+me_s1_front_idle_01,train
+me_s2_01,test

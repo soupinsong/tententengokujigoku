@@ -1,0 +1,3 @@
+2026-12-20 17:43:59  source=webcam_sample  1920x1080@29.63  frames=1208  model=E0/mlp  pose=tasks:full  end_to_end_fps=13.83  classifier_ms_per_window=0.563  smooth_N=5  threshold=0.6
+2026-12-20 22:43:55  source=me_s2_01  1920x1080@29.63  frames=796  model=E0/mlp  pose=tasks:full  end_to_end_fps=2.49  classifier_ms_per_window=4.301  smooth_N=5  threshold=0.6
+2026-12-20 22:50:18  source=me_s2_01  1920x1080@29.63  frames=796  model=E9/mlp  pose=tasks:full  end_to_end_fps=6.76  classifier_ms_per_window=1.946  smooth_N=5  threshold=0.6

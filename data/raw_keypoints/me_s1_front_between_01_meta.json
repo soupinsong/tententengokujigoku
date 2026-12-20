@@ -1,0 +1,11 @@
+{
+  "video_id": "me_s1_front_between_01",
+  "width": 1920,
+  "height": 1080,
+  "fps": 29.635319681857446,
+  "n_frames": 1322,
+  "n_missing": 0,
+  "backend": "tasks",
+  "pose_model": "full",
+  "extract_fps": 28.11
+}

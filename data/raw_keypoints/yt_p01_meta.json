@@ -1,0 +1,11 @@
+{
+  "video_id": "yt_p01",
+  "width": 608,
+  "height": 1080,
+  "fps": 30.0,
+  "n_frames": 417,
+  "n_missing": 0,
+  "backend": "tasks",
+  "pose_model": "full",
+  "extract_fps": 12.49
+}

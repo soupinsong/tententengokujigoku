@@ -1,0 +1,14 @@
+E4 (mlp) - test set classification report
+test windows: 471 (youtube 211, self_s2 260)
+accuracy all=0.7155 youtube=0.6777 self=0.7462 macro_f1=0.6824
+
+              precision    recall  f1-score   support
+
+       ANGEL      0.824     0.819     0.822       166
+       DEVIL      0.756     0.413     0.534        75
+     BETWEEN      0.428     0.877     0.575        81
+        IDLE      1.000     0.664     0.798       149
+
+    accuracy                          0.715       471
+   macro avg      0.752     0.693     0.682       471
+weighted avg      0.801     0.715     0.726       471

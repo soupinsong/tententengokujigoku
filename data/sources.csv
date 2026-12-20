@@ -1,0 +1,8 @@
+video_id,person,url,note
+# YouTube sources only (the videos themselves are NOT in this repository).
+# yt_p01,p01,https://youtube.com/shorts/XXXXXXXXXXX,challenge video
+yt_p01,p01,https://youtube.com/shorts/CZu3q94DeXs,challenge video
+yt_p02,p02,https://youtube.com/shorts/Mfj1PqH_-xY,challenge video
+yt_p03,p01,https://youtube.com/shorts/F8pZPiIvqXk,challenge video - likely the same dancer as yt_p01 (same room and same edit) - treated as p01 to avoid person leakage
+yt_p04,p04,https://youtube.com/shorts/MnRL45oQaX4,challenge video (test)
+yt_p05,p05,https://youtube.com/shorts/7sP1CGx3hEg,challenge video (test)
