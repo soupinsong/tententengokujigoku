@@ -98,7 +98,7 @@ def count_params(model):
 
 
 def set_seed(seed):
-    # [MOD] fix every random source (HANDOFF rule 4)
+    # [MOD] fix every random source (reproducible runs)
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)

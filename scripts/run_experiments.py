@@ -1,4 +1,4 @@
-# [MOD] New file. Runs the experiments of HANDOFF section 6. Each experiment
+# [MOD] New file. Runs the experiments E0-E10. Each experiment
 # changes exactly ONE condition from E0; split and seed are the same for all.
 #
 #   python scripts/run_experiments.py              # E0..E5

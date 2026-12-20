@@ -186,7 +186,6 @@ It runs E9 on my session-2 recordings, which were never used for training or val
 │   ├── run_experiments.py           E0..E10
 │   └── p4_predict.py                video/webcam -> graphics MP4        [professor, modified]
 ├── utils/  pose_features.py (preprocessing), pose_estimator.py, stage_fx.py (stage effects), graphics.py (old flat graphics), media.py (audio), viser_test.py
-├── report/ make_figures.py, build_report.py (report figures and slides from results/)
 ├── data/   labels.csv, split.csv, sources.csv, raw_keypoints/   (raw_videos/ is git-ignored)
 ├── checkpoints/, results/, assets/ (optional own PNGs), _original/ (professor's code)
 ```

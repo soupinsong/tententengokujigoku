@@ -36,7 +36,7 @@ INPUT_DIR = C.RAW_KEYPOINT_DIR
 OUTPUT_DIR = C.DATASET_DIR
 
 SEQ_LENGTH = C.SEQ_LENGTH     # professor default 30
-STRIDE = C.STRIDE             # [MOD] 15 -> 5 (HANDOFF: more windows from short clips)
+STRIDE = C.STRIDE             # [MOD] 15 -> 2 (moves last 0.5-1.5 s; more windows per segment)
 VAL_RATIO = C.VAL_RATIO
 SEED = C.SEED
 
@@ -111,7 +111,7 @@ def choose_val(split, labels, rng):
 
 
 def check_leakage(split, labels):
-    """HANDOFF 4-3: video-level and person-level separation."""
+    """Video-level and person-level separation (no leakage between splits)."""
     info = labels.drop_duplicates("video_id").set_index("video_id")[["source", "person"]]
     df = split.join(info, on="video_id").dropna(subset=["person"])
 
