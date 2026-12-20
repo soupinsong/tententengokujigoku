@@ -82,5 +82,9 @@ AUG_CROP_SIDE = (1.5, 2.3)
 # Inference / demo
 # ---------------------------------------------------------------
 SMOOTH_N = 5                   # majority vote over the last N predictions
-CONF_THRESHOLD = 0.6           # max prob below this -> IDLE
+CONF_THRESHOLD = 0.6
+# [MOD] IDLE rule from the class definition ("both wrists at waist / desk height, in front of the
+# body"): if the median height of BOTH wrists in the window is more than DESK_LEVEL shoulder widths
+# below the shoulders, the demo shows IDLE. On the labelled test set it fired only on IDLE windows.
+DESK_LEVEL = 0.6   # pixel units; chosen on train + val windows (0 val dance windows hit)           # max prob below this -> IDLE
 POSE_MODEL = "full"            # Tasks API model: "lite" | "full" | "heavy"

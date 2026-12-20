@@ -153,6 +153,7 @@ All numbers come from `results/experiments.csv`, written by `run_experiments.py`
 | E8 | 1D CNN over the time axis instead of MLP (exam answer) | cnn | 30340 | 15 | 0.867 | 0.779 | 0.706 | 0.839 | 0.757 |
 | E9 | No z coordinate: x, y only (exam answer added z for BETWEEN vs IDLE) | mlp | 141124 | 15 | 0.981 | 0.773 | 0.673 | 0.854 | 0.746 |
 | E10 | E9 + second DEVIL move (verse 2, hands low) added to training labels | mlp | 141124 | 15 | 0.924 | 0.813 | 0.725 | 0.885 | 0.773 |
+| E11 | E10 + IDLE with hands out of the frame (session-1 rest poses + IDLE copies with hidden hands) | mlp | 141124 | 15 | 0.952 | 0.828 | 0.768 | 0.877 | 0.798 |
 <!-- RESULTS_TABLE_END -->
 
 Every experiment changes one condition from E0 (same split, same seed 42).

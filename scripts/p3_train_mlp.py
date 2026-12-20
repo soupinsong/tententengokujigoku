@@ -141,7 +141,7 @@ def load_split(data_dir, split):
 
 def train(tag="default", model_type="mlp", exp_id="E0", augment=True, flip=True, crop=True,
           epochs=EPOCHS, lr=LEARNING_RATE, batch_size=BATCH_SIZE, seed=C.SEED,
-          patience=C.EARLY_STOP_PATIENCE, verbose=True):
+          patience=C.EARLY_STOP_PATIENCE, verbose=True, idle_hands_hidden=False):
     set_seed(seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if verbose:
@@ -153,6 +153,17 @@ def train(tag="default", model_type="mlp", exp_id="E0", augment=True, flip=True,
 
     # Load dataset
     X_train, y_train = load_split(data_dir, "train")
+    if idle_hands_hidden and info.get("mask", False):
+        # [MOD] E11: copies of the IDLE windows with the wrists and hand points (15-22) marked as
+        # out of the frame, like hands resting on a DJ controller below the webcam view.
+        pids = list(info["point_ids"])
+        hide = [pids.index(i) for i in range(15, 23) if i in pids]
+        Xi = X_train[y_train == C.IDLE_ID].reshape(-1, X_train.shape[1], len(pids), info["n_coords"]).copy()
+        Xi[:, :, hide, :] = 0.0                      # coords 0 and reliability flag 0
+        X_train = np.concatenate([X_train, Xi.reshape(len(Xi), X_train.shape[1], -1)])
+        y_train = np.concatenate([y_train, np.full(len(Xi), C.IDLE_ID, y_train.dtype)])
+        if verbose:
+            print(f"Added {len(Xi)} IDLE windows with hidden hands")
     X_val, y_val = load_split(data_dir, "val")
     seq_length, n_features = X_train.shape[1], X_train.shape[2]
 

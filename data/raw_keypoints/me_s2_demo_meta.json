@@ -1,0 +1,11 @@
+{
+  "video_id": "me_s2_demo",
+  "width": 1920,
+  "height": 1080,
+  "fps": 29.627760873511306,
+  "n_frames": 2247,
+  "n_missing": 0,
+  "backend": "tasks",
+  "pose_model": "full",
+  "extract_fps": 24.05
+}

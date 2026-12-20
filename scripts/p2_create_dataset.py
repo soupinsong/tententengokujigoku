@@ -49,8 +49,9 @@ VALID_SPLITS = {"train", "val", "test"}
 # ---------------------------------------------------------------
 def load_tables(extra_labels=None):
     labels = pd.read_csv(C.LABELS_CSV, comment="#", skipinitialspace=True)
-    if extra_labels:   # [MOD] extra label rows for one experiment (E10)
-        labels = pd.concat([labels, pd.read_csv(extra_labels, comment="#", skipinitialspace=True)],
+    if extra_labels:   # [MOD] extra label rows for one experiment (E10, E11)
+        files = extra_labels if isinstance(extra_labels, (list, tuple)) else [extra_labels]
+        labels = pd.concat([labels] + [pd.read_csv(f, comment="#", skipinitialspace=True) for f in files],
                            ignore_index=True)
     split = pd.read_csv(C.SPLIT_CSV, comment="#", skipinitialspace=True)
     for col in ["video_id", "source", "person", "label"]:

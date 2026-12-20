@@ -1,0 +1,11 @@
+video_id,source,person,start_sec,end_sec,label
+# [E11] Rest poses in my session-1 clips (between the moves): I am sitting and not dancing,
+# both hands down (wrists > 1.2 shoulder widths below the shoulders) or out of the frame.
+# By the class definition this is IDLE. Found with this rule, runs >= 0.6 s, 0.3 s away from move segments.
+# Reason: in the demo, IDLE with my hands on a DJ controller below the frame was predicted as ANGEL;
+# my IDLE training clip never had the hands out of the frame. Used only by E11.
+me_s1_front_angel_01,self_s1,me,6.36,7.07,IDLE
+me_s1_front_angel_01,self_s1,me,17.5,18.95,IDLE
+me_s1_front_angel_01,self_s1,me,32.79,33.47,IDLE
+me_s1_front_devil_01,self_s1,me,0.15,0.86,IDLE
+me_s1_front_between_01,self_s1,me,0.15,1.13,IDLE

@@ -214,7 +214,14 @@ def main():
                     probs = torch.softmax(model(x), dim=1)[0].numpy()
                 t_model += time.time() - tm
 
-        # 3) post-processing
+        # 3) post-processing (+ [MOD] desk-level IDLE rule, see config.DESK_LEVEL)
+        if probs is not None and len(buf) == T_src:
+            xy = np.stack(buf)[:, :, :2] * np.array([W, H], np.float32)
+            sh = (xy[:, 11] + xy[:, 12]) / 2
+            sw = np.linalg.norm(xy[:, 11] - xy[:, 12], axis=1)
+            low = np.nanmedian((xy[:, [15, 16], 1] - sh[:, None, 1]) / sw[:, None], axis=0)
+            if np.isfinite(low).all() and (low > C.DESK_LEVEL).all():
+                probs = np.eye(len(C.CLASSES), dtype=np.float32)[C.IDLE_ID]
         lab_id, raw_id = post(probs)
         label = C.CLASSES[lab_id]
 
