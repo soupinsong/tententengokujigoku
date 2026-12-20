@@ -21,14 +21,16 @@ without any video.
 ```bash
 # Python 3.9 (tested: conda env with Python 3.9.25, CPU only)
 pip install -r requirements.txt
-python scripts/run_experiments.py                 # builds datasets, trains E0..E9, writes results/
+python scripts/run_experiments.py                 # builds datasets, trains E0..E10, writes results/
 python scripts/run_experiments.py --only E9       # only the final model
 python scripts/p4_predict.py --video your_video.mp4 --exp-id E9      # demo on any video
 python scripts/p4_predict.py --webcam 0 --show --exp-id E9            # live webcam
 ```
 
 **Final model: E9** (the course MLP with x, y + reliability flag per point, no z). It was
-chosen by validation accuracy (98.1%). Test: 77.3% overall, 67.3% on 2 unseen YouTube people,
+chosen by validation accuracy (98.1%). E10 (E9 + the verse-2 DEVIL move in the training labels,
+`data/labels_extra_devil_verse2.csv`) scores higher on the test set but lower on validation, and
+its problem was found by watching the test video, so it is reported but not selected. Test: 77.3% overall, 67.3% on 2 unseen YouTube people,
 85.4% on my own session-2 video. See [Results](#results).
 
 ## Classes
@@ -70,7 +72,7 @@ python scripts/p0_2_sync_labels.py --ref-video yt_p01 --margin 0 --min-len 0.25 
 # 1) keypoints: data/raw_keypoints/<video_id>.npy (T, 33, 4) + _meta.json
 python scripts/p1_create_raw_keypoints.py
 
-# 2+3) dataset, training, evaluation for all experiments (E0..E9) -> results/
+# 2+3) dataset, training, evaluation for all experiments (E0..E10) -> results/
 python scripts/run_experiments.py            # or: --only E0 E1 E2
 
 # 4) demo video with graphics -> results/demo_<name>.mp4
@@ -150,6 +152,7 @@ All numbers come from `results/experiments.csv`, written by `run_experiments.py`
 | E7 | No webcam-crop augmentation | mlp | 185284 | 15 | 0.924 | 0.735 | 0.692 | 0.769 | 0.700 |
 | E8 | 1D CNN over the time axis instead of MLP (exam answer) | cnn | 30340 | 15 | 0.867 | 0.779 | 0.706 | 0.839 | 0.757 |
 | E9 | No z coordinate: x, y only (exam answer added z for BETWEEN vs IDLE) | mlp | 141124 | 15 | 0.981 | 0.773 | 0.673 | 0.854 | 0.746 |
+| E10 | E9 + second DEVIL move (verse 2, hands low) added to training labels | mlp | 141124 | 15 | 0.924 | 0.813 | 0.725 | 0.885 | 0.773 |
 <!-- RESULTS_TABLE_END -->
 
 Every experiment changes one condition from E0 (same split, same seed 42).
@@ -180,9 +183,10 @@ It runs E9 on my session-2 recordings, which were never used for training or val
 │   ├── p2_create_dataset.py         CSV labels -> windows, leakage checks [professor, modified]
 │   ├── p3_train_mlp.py              MLP (+ LSTM, 1D CNN) training       [professor, modified]
 │   ├── p3_2_evaluate.py             metrics, confusion matrix, errors
-│   ├── run_experiments.py           E0..E9
+│   ├── run_experiments.py           E0..E10
 │   └── p4_predict.py                video/webcam -> graphics MP4        [professor, modified]
-├── utils/  pose_features.py (preprocessing), pose_estimator.py, graphics.py, media.py (audio), viser_test.py
+├── utils/  pose_features.py (preprocessing), pose_estimator.py, stage_fx.py (stage effects), graphics.py (old flat graphics), media.py (audio), viser_test.py
+├── report/ make_figures.py, build_report.py (report figures and slides from results/)
 ├── data/   labels.csv, split.csv, sources.csv, raw_keypoints/   (raw_videos/ is git-ignored)
 ├── checkpoints/, results/, assets/ (optional own PNGs), _original/ (professor's code)
 ```

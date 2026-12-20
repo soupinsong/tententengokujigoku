@@ -47,8 +47,11 @@ VALID_SPLITS = {"train", "val", "test"}
 # ---------------------------------------------------------------
 # CSV loading and checks
 # ---------------------------------------------------------------
-def load_tables():
+def load_tables(extra_labels=None):
     labels = pd.read_csv(C.LABELS_CSV, comment="#", skipinitialspace=True)
+    if extra_labels:   # [MOD] extra label rows for one experiment (E10)
+        labels = pd.concat([labels, pd.read_csv(extra_labels, comment="#", skipinitialspace=True)],
+                           ignore_index=True)
     split = pd.read_csv(C.SPLIT_CSV, comment="#", skipinitialspace=True)
     for col in ["video_id", "source", "person", "label"]:
         labels[col] = labels[col].astype(str).str.strip()
@@ -153,13 +156,13 @@ def create_sequences(feats, miss, fps, start_sec, end_sec, seq_length, stride):
 
 
 def build_dataset(points=C.DEFAULT_POINTS, normalize=True, seq_length=SEQ_LENGTH, stride=STRIDE,
-                  tag="default", stats_path=None, verbose=True, use_z=None):
+                  tag="default", stats_path=None, verbose=True, use_z=None, extra_labels=None):
     # [MOD] use_z can be switched off for experiment E9 (x, y only)
     use_z = C.USE_Z if use_z is None else use_z
     rng = np.random.default_rng(SEED)
     pts = C.POINT_SETS[points]
 
-    labels, split = load_tables()
+    labels, split = load_tables(extra_labels)
     split = choose_val(split, labels, rng)
     check_leakage(split, labels)
     split_of = dict(zip(split["video_id"], split["split"]))

@@ -37,9 +37,11 @@ compared with the proposal and the exam answers, and why.
 
 | Exam answer | Checked by | Result |
 |---|---|---|
-| Q1: MLP first, then compare with LSTM | E2 | [ ] from `results/experiments.csv` |
-| Q2: BETWEEN vs IDLE (headphones) confusion; ANGEL vs DEVIL confusion | `confusion_matrix_E0.png`, `errors_E0.csv` | [ ] |
-| Q2: domain gap between YouTube and the DJ setting | `test_acc_youtube` vs `test_acc_self` | [ ] |
-| Q3: preprocessing (normalization) matters | E1 | [ ] |
-| Q3: upper body only | E4 (33 pts), E6 (25 pts with hips) vs E0 (23 pts) | [ ] |
-| Webcam framing | E7 (no webcam-crop augmentation) | [ ] |
+| Q1: MLP first, then compare with LSTM; exam answer named a 1D CNN | E2, E8 | LSTM worse (test 63.7%). 1D CNN (E8) test 77.9% but validation 86.7% and ANGEL<->DEVIL errors 50 vs 27, so the MLP was kept |
+| Q2: BETWEEN vs IDLE (headphones) confusion; ANGEL vs DEVIL confusion | `confusion_matrix_E0.png`, `errors_E0.csv` | Confirmed: BETWEEN<->IDLE 36 windows (top pair), ANGEL<->DEVIL 27 |
+| Q2: domain gap between YouTube and the DJ setting | `test_acc_youtube` vs `test_acc_self` | E0: YouTube 68.7%, me 80.8% (my test shares my body and room, so it is optimistic) |
+| Q3: preprocessing (normalization) matters | E1 | Confirmed: YouTube test 48.3% -> 68.7% with shoulder normalization |
+| Q3: upper body only | E4 (33 pts), E6 (25 pts with hips) vs E0 (23 pts) | Confirmed on my video: 74.6% (33) / 77.7% (25) / 80.8% (23) |
+| Webcam framing | E7 (no webcam-crop augmentation) | My video 76.9% without vs 80.8% with the crop |
+| Exam: z added to separate BETWEEN from IDLE | E9 (no z) | Not confirmed: without z the confusion fell 36 -> 16 and validation rose to 98.1%. E9 is the final model |
+| Exam: time is not an axis | E3a / E3b | Not confirmed: the model classifies 15-frame windows and T changes the result (T=10: 66.5%, T=20: 59.8%) |

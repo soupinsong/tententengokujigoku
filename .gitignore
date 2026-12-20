@@ -20,3 +20,8 @@ __pycache__/
 # frames from YouTube videos (copyright) and label previews
 data/label_sheets/
 data/labels_auto.csv
+
+# report output (contains video frames with my face): submitted on E-class, not in the repo
+report/figures/
+report/*.pdf
+report/*.pptx

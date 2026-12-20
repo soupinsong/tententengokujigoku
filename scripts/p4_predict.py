@@ -37,6 +37,7 @@ from p3_train_mlp import build_model                    # same model classes as 
 from utils.pose_features import build_features, load_keypoints, resample
 from utils.pose_estimator import PoseEstimator
 from utils.graphics import StageGraphics, draw_hud
+from utils.stage_fx import StageFX
 
 SEQ_LENGTH = C.SEQ_LENGTH
 
@@ -112,6 +113,8 @@ def main():
     ap.add_argument("--threshold", type=float, default=C.CONF_THRESHOLD)
     ap.add_argument("--pose-model", default=C.POSE_MODEL, choices=["lite", "full", "heavy"])
     ap.add_argument("--max-frames", type=int, default=0)
+    ap.add_argument("--fx", default="stage", choices=["stage", "classic"],
+                    help="[MOD] stage = bloom/particle effects (utils/stage_fx.py), classic = flat shapes")
     ap.add_argument("--show", action="store_true", help="show a preview window (q to quit)")
     ap.add_argument("--unity-csv", action="store_true", help="also export world keypoints for Unity")
     ap.add_argument("--gt", action="store_true",
@@ -154,7 +157,7 @@ def main():
         lab = pd.read_csv(C.LABELS_CSV, comment="#")
         gt_rows = lab[lab.video_id == name][["start_sec", "end_sec", "label"]].values
 
-    gfx = StageGraphics(ROOT / "assets")
+    gfx = StageFX() if a.fx == "stage" else StageGraphics(ROOT / "assets")
     post = PostProcessor(a.smooth, a.threshold)
     T_src = max(2, int(round(T * fps_in / C.TARGET_FPS)))   # source frames covering T target frames
     buf = deque(maxlen=T_src)

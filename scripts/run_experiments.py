@@ -25,7 +25,7 @@ from p3_2_evaluate import evaluate
 
 BASE = dict(model="mlp", points=C.DEFAULT_POINTS, normalize=True, T=C.SEQ_LENGTH, stride=C.STRIDE,
             augment=True, flip=True, crop=True, epochs=C.EPOCHS, lr=C.LEARNING_RATE, batch=C.BATCH_SIZE,
-            seed=C.SEED, use_z=C.USE_Z)
+            seed=C.SEED, use_z=C.USE_Z, extra_labels=None)
 
 EXPERIMENTS = [
     ("E0", "Baseline: professor MLP, 4 classes, upper body 23 pts (no hips), normalized, "
@@ -40,6 +40,9 @@ EXPERIMENTS = [
     ("E7", "No webcam-crop augmentation", {"crop": False}),
     ("E8", "1D CNN over the time axis instead of MLP (exam answer)", {"model": "cnn"}),
     ("E9", "No z coordinate: x, y only (exam answer added z for BETWEEN vs IDLE)", {"use_z": False}),
+    # E10 builds on E9 (the best so far), not on E0
+    ("E10", "E9 + second DEVIL move (verse 2, hands low) added to training labels",
+     {"use_z": False, "extra_labels": "data/labels_extra_devil_verse2.csv"}),
 ]
 
 COLUMNS = ["exp_id", "description", "model", "n_params", "input_points", "normalize", "T", "stride",
@@ -49,7 +52,7 @@ COLUMNS = ["exp_id", "description", "model", "n_params", "input_points", "normal
 
 def data_tag(cfg):
     return (f"{cfg['points']}_{'norm' if cfg['normalize'] else 'raw'}_T{cfg['T']}_s{cfg['stride']}"
-            + ("" if cfg["use_z"] else "_noz"))
+            + ("" if cfg["use_z"] else "_noz") + ("_devil2" if cfg["extra_labels"] else ""))
 
 
 def aug_string(cfg):
@@ -77,7 +80,8 @@ def run(exp_id, desc, change):
 
     stats_path = C.RESULTS_DIR / "dataset_stats.txt" if exp_id == "E0" else None
     build_dataset(cfg["points"], cfg["normalize"], cfg["T"], cfg["stride"], tag,
-                  stats_path=stats_path, verbose=(exp_id == "E0"), use_z=cfg["use_z"])
+                  stats_path=stats_path, verbose=(exp_id == "E0"), use_z=cfg["use_z"],
+                  extra_labels=(C.ROOT / cfg["extra_labels"]) if cfg["extra_labels"] else None)
     tr = train(tag, cfg["model"], exp_id, cfg["augment"], cfg["flip"], cfg["crop"], cfg["epochs"],
                cfg["lr"], cfg["batch"], cfg["seed"], verbose=False)
     m = evaluate(exp_id, cfg["model"], tag, tr["history"])

@@ -1,0 +1,8 @@
+video_id,source,person,start_sec,end_sec,label
+# [E10] Second DEVIL move ("jigoku" in verse 2): both hands low in front of the chest
+# (wrists 0.4-1.0 shoulder widths BELOW the shoulders), pointing down and moving.
+# In session 1 it was recorded in the DEVIL clip (13.4-23.7 s) but excluded at first, because
+# only the horn pose (hands above the head) was used as DEVIL. 21.0-21.9 s (hands dropped) excluded.
+# Used only by experiment E10 (run_experiments.py), so E0-E9 stay reproducible.
+me_s1_front_devil_01,self_s1,me,13.4,20.8,DEVIL
+me_s1_front_devil_01,self_s1,me,22.0,23.7,DEVIL
