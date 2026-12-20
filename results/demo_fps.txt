@@ -6,3 +6,6 @@
 2026-12-20 22:57:18  source=me_s2_03  1920x1080@29.63  frames=651  model=E9/mlp  pose=tasks:full  end_to_end_fps=6.27  classifier_ms_per_window=0.839  smooth_N=5  threshold=0.6
 2026-12-20 22:58:42  source=me_s2_04  1920x1080@29.63  frames=505  model=E9/mlp  pose=tasks:full  end_to_end_fps=6.73  classifier_ms_per_window=1.286  smooth_N=5  threshold=0.6
 2026-12-20 23:13:17  source=me_s2_01  1920x1080@29.63  frames=796  model=E9/mlp  pose=tasks:full  end_to_end_fps=2.03  classifier_ms_per_window=3.340  smooth_N=5  threshold=0.6
+2026-12-20 23:21:05  source=me_s2_demo  1920x1080@29.63  frames=2247  model=E9/mlp  pose=tasks:full  end_to_end_fps=3.82  classifier_ms_per_window=0.634  smooth_N=5  threshold=0.6
+2026-12-20 23:31:10  source=me_s2_demo  1920x1080@29.63  frames=60  model=E9/mlp  pose=precomputed  end_to_end_fps=5.49  classifier_ms_per_window=0.398  smooth_N=5  threshold=0.6
+2026-12-20 23:37:59  source=me_s2_demo  1920x1080@29.63  frames=2247  model=E9/mlp  pose=precomputed  end_to_end_fps=6.72  classifier_ms_per_window=0.802  smooth_N=5  threshold=0.6
